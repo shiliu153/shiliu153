@@ -1,20 +1,22 @@
 # 你好，我是陈富 👋
 
-**重庆邮电大学 · 自动化 · 2024 级** ｜ C / C++ / Python ｜ 全栈开发
+**重庆邮电大学 · 自动化 · 2024 级** ｜ C / C++ / Python ｜ 后端与 AI 应用
 
 ---
 
 ## 精选项目
 
-### 1 · chat_app — 全栈交友应用（已上线）
+### 1 · 好巧（HeyChance）— 交友 App（已上线）
 
-Flutter 客户端 + Django 后端 + Vue 网页端，业务链路从短信登录、滑卡配对、IM 聊天一直走到内容审核台。
+滑卡配对、实时聊天、动态广场，外加一个会记住你的 AI 搭子。
 
 **在线体验**：<https://chat.shiliu153.cn>
 
-- **45** 个 REST 接口、**640** 个后端用例、**431** 个 Flutter 用例、**403** 个网页端用例
-- 响应路径零第三方调用：所有跨系统副作用经 `transaction.on_commit` 交给 Celery
-- 统一错误契约 `{code, message, request_id}`；接口文档与路由由 `ApiDocsCoverageTests` 双向比对，改接口忘改文档会红
+- **发现与配对**：手机号邀请制登录，填资料、兴趣标签与择偶偏好；滑卡推荐、互相喜欢即配对、收到的喜欢、访客记录（可隐身）
+- **实时聊天**：文字 / 图片 / 语音 / 表情贴纸，已读回执、撤回、消息搜索定位、在线状态；消息走自建的 C++20 长连接服务
+- **广场与治理**：发动态、点赞、楼中楼评论；举报、拉黑、两级封禁与运营审核台
+- **AI 搭子**：住在会话列表里的聊天搭子——记得近几轮、会话摘要和长期记忆；回答产品问题会给可核对的帮助依据；能算日期间隔；遇到危机与试探固定回应、不调用模型
+- **工程规模**：77 条 API 路径 / 94 个接口操作、37 道工程门禁；前后端、App 与 IM 全覆盖测试
 
 → [shiliu153/chatapp](https://github.com/shiliu153/chatapp)
 
@@ -22,35 +24,25 @@ Flutter 客户端 + Django 后端 + Vue 网页端，业务链路从短信登录�
 
 英飞凌 TC264 双无刷电机智能车，**10,019 行自研 C**，另有 PyQt5 上位机实时可视化。
 
-- **30 种电路元素识别**：16 路灰度阵列 + 分叉/转弯变体判定
-- **双核 10kHz FOC**：CPU1 独享控制中断，ISR 代码与数据置于 scratchpad RAM 保最坏执行时间
-- 遥测发送从阻塞 **608µs** 降到 **<5µs**（主循环占用 30% → 0.3%），靠 256 字节软件 FIFO + TX 中断 + RTS 反压
+- **识别与循迹**：16 路灰度阵列，识别 30 种电路元素（含分叉 / 转弯变体）并做循迹决策
+- **电机控制**：双无刷电机，CPU1 独享 10kHz FOC 控制中断，CPU0 负责显示、按键与遥测
+- **无线遥测与在线调参**：UART-WiFi 上报遥测帧，可在线改参并写入 Flash；发送从阻塞 **608µs** 降到 **<5µs**
 
 → [shiliu153/TC264-public](https://github.com/shiliu153/TC264-public)
 
-### 3 · CYT2BL3 摄像头循迹小车
-
-180×120 灰度、**4,129 行自研 C**，从图像到执行机构的完整链路。
-
-- 八邻域边界追踪 + 单边冻结 + 逐行扫描兜底，边界断裂时仍能输出连续中线
-- 大津法动态阈值按「降采样 2 / 每 6 帧」更新，避免阈值抖动传进控制环
-- 转向 PID 的 D 项取 IMU 角速度而非误差差分——视觉误差的差分会把噪声放大
-
-→ [shiliu153/CYT2BL3-public](https://github.com/shiliu153/CYT2BL3-public)
-
-### 4 · 学习通作业中心 — 自托管待办聚合
+### 3 · 学习通作业中心 — 自托管待办聚合
 
 登录一次，自动汇总全部课程的未交作业与待参加考试，按 72h / 24h / 3h 分级提醒，附一个能点开看题目的网页面板。
 
-- 双来源（学习通 + 雨课堂）合并到同一看板
+- 双来源（学习通 + 雨课堂）合并到同一看板，支持多用户、每人独立采集
 - 多渠道推送：企业微信 / 钉钉 / Server 酱 / PushPlus / Webhook / SMTP
-- 纯 Python 内核 + FastAPI 面板，23 个单测覆盖解析与提醒决策
+- 纯 Python 内核 + FastAPI 面板，38 个内核单测 + 7 个多用户接口测试
 
 → [shiliu153/chaoxing-homework-hub](https://github.com/shiliu153/chaoxing-homework-hub)
 
-### 5 · DSH MCP 管理器
+### 4 · DSH MCP 管理器
 
-DeepSeek Harness 的 MCP 服务器管理插件：从粘贴的地址安装、探测、启停、改配置、轮换凭据。
+DeepSeek Harness 的 MCP 服务器管理插件：从粘贴的地址安装、探测、启停、改配置、轮换凭据，并接入官方 MCP Registry 搜索与安装。
 
 - 写入走官方 `dsh-mcp-client` 契约，经加载器 + 字段规则 + 密钥扫描 + 重名四重校验后才落盘
 - 296 个测试，`lib/` 零外部依赖，命令行与面板共用同一套引擎
@@ -61,10 +53,11 @@ DeepSeek Harness 的 MCP 服务器管理插件：从粘贴的地址安装、探�
 
 ## 技术栈
 
-`C` `C++` `Python` `Dart` `SQL`
+`C` `C++20` `Python` `Dart` `SQL`
 `Django` `DRF` `Flutter` `Vue 3`
+`LangGraph` `LangChain` `Qdrant` `TEI bge-m3`
 `MySQL` `Redis` `Celery` `Linux` `Nginx` `Docker`
-嵌入式：`AURIX TC264` `TRAVEO CYT2BL3` `FOC / SVPWM` `PID`
+嵌入式：`AURIX TC264` `FOC / SVPWM` `PID`
 
 ## 找到我
 
